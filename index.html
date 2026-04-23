@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion Devoir - Premium Homework Manager</title>
+  <meta name="description" content="Organisez vos devoirs et ne manquez plus aucune échéance. Travaille hors ligne.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/src/style.css">
+  <link rel="manifest" href="/manifest.json">
+</head>
+<body>
+  <div id="app" class="app-container">
+    <header>
+      <h1>Gestion Devoir</h1>
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <span id="stat-total" class="stat-value">0</span>
+          <span class="stat-label">Total</span>
+        </div>
+        <div class="stat-card glass">
+          <span id="stat-pending" class="stat-value">0</span>
+          <span class="stat-label">En cours</span>
+        </div>
+        <div class="stat-card glass">
+          <span id="stat-done" class="stat-value">0</span>
+          <span class="stat-label">Terminé</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="search-wrapper">
+        <input type="text" id="search-input" class="search-input" placeholder="Rechercher un devoir...">
+      </div>
+      <button id="btn-open-modal" class="btn-add">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span>Ajouter</span>
+      </button>
+    </div>
+
+    <div class="tabs" id="filter-tabs">
+      <button class="tab active" data-filter="all">Tous</button>
+      <button class="tab" data-filter="pending">À faire</button>
+      <button class="tab" data-filter="done">Complétés</button>
+    </div>
+
+    <main id="homework-list" class="homework-list">
+      <!-- Devoirs injectés ici -->
+      <div class="empty-state">
+        <div class="empty-icon">📝</div>
+        <p>Aucun devoir pour le moment.</p>
+        <p style="font-size: 0.8rem;">Cliquez sur ajouter pour commencer.</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Modal d'Ajout/Edition -->
+  <div id="homework-modal" class="modal-overlay">
+    <div class="modal glass">
+      <h2 id="modal-title" class="modal-title">Nouveau Devoir</h2>
+      <form id="homework-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label for="hw-title">Titre du devoir</label>
+          <input type="text" id="hw-title" class="form-input" placeholder="Ex: Exercice 4 page 12" required>
+        </div>
+        <div class="form-group">
+          <label for="hw-subject">Matière</label>
+          <input type="text" id="hw-subject" class="form-input" placeholder="Ex: Mathématiques" required>
+        </div>
+        <div class="form-group">
+          <label for="hw-date">Date limite</label>
+          <input type="date" id="hw-date" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label for="hw-priority">Priorité</label>
+          <select id="hw-priority" class="form-input" required>
+            <option value="low">Faible</option>
+            <option value="normal" selected>Normale</option>
+            <option value="high">Urgent</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="hw-desc">Description (optionnel)</label>
+          <textarea id="hw-desc" class="form-input" rows="3" placeholder="Détails du devoir..."></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="btn-close-modal" class="btn btn-secondary">Annuler</button>
+          <button type="submit" class="btn btn-primary">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Container de Notifications -->
+  <div id="notif-container" class="notif-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
